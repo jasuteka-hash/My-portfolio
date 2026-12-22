@@ -7,8 +7,8 @@ A single-page portfolio site for a video director / filmmaker. Built with plain 
 - **Hero** — full-bleed intro with tagline and calls to action
 - **Showreel** — embedded video reel
 - **Selected Work** — project grid that opens a video preview modal on click
-- **About** — bio and skills
-- **Services** — narrative direction, commercial/branded content, music videos, post supervision
+- **About** — bio and areas of expertise
+- **Skills** — narrative direction, commercial/branded content, music videos, post supervision
 - **Contact** — email and social links
 
 ## Customizing
