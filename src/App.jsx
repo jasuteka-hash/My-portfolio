@@ -113,8 +113,7 @@ const DemoDialog = ({ dialogRef }) => {
       <div className="px-6 py-12 text-center">
         <h2 id="demo-title" className="text-2xl font-serif mb-6">デモサイトのご案内</h2>
         <p className="text-zinc-700 leading-loose mb-10">
-          <Phrases parts={['このサイトは', '制作実績用のデモです。']} /><br />
-          <Phrases parts={['実際の予約・購入は', 'できません。']} />
+          <Lines lines={[['このサイトは'], ['制作実績用の', 'デモです'], ['予約や購入は', 'できません']]} />
         </p>
         <button onClick={close} className="bg-emerald-900 text-white px-12 py-4 text-sm tracking-widest hover:bg-emerald-800 transition-colors">
           閉じる
@@ -143,8 +142,8 @@ const App = () => {
         <div className="relative z-20 text-center text-white px-4">
           <p className="text-sm tracking-[0.5em] mb-6">EST. 1892 / KYOTO</p>
           <h1 className="text-5xl md:text-7xl lg:text-8xl font-serif mb-12 leading-tight tracking-wider">
-            一服の茶に、<br />
-            心を澄ます。
+            一服の茶に<br />
+            心を澄ます
           </h1>
           <div className="flex flex-col md:flex-row items-center justify-center gap-6">
             <a href="#menu" className="group flex items-center gap-3 border border-white/40 bg-white/10 backdrop-blur-sm px-10 py-4 hover:bg-white hover:text-zinc-900 transition-all duration-500">
@@ -154,9 +153,9 @@ const App = () => {
           </div>
         </div>
         <p className="absolute bottom-3 inset-x-4 z-20 text-center text-sm text-white">
-          <Phrases parts={['制作実績用のデモサイトです。', '店舗・商品・価格は架空のものです。']} />
+          <Lines lines={[['制作実績用の', 'デモサイトです'], ['店舗・商品・価格は', '架空です']]} />
         </p>
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:block">
+        <div className="absolute bottom-20 left-1/2 -translate-x-1/2 z-20 hidden md:block">
           <div className="w-px h-24 bg-gradient-to-b from-white to-transparent" />
         </div>
       </section>
@@ -184,28 +183,9 @@ const App = () => {
             <div className="text-center">
               <SectionHeading subtitle="Philosophy" title={<Phrases parts={['伝統と革新の', '調和']} />} />
               <div className="space-y-8 leading-loose text-zinc-700">
-                <p>
-                  <Lines lines={[
-                    ['明治二十五年、', '京都の地で創業した翠葉。'],
-                    ['私たちが', '守り続けてきたのは、'],
-                    ['茶葉一葉に込められた', '自然の恵みと、'],
-                    ['それを受け止める', '人の心です。'],
-                  ]} />
-                </p>
-                <p>
-                  <Lines lines={[
-                    ['時代が移ろい、', '生活の様式が変わっても、'],
-                    ['一杯の茶がもたらす'],
-                    ['「静寂」の価値は', '変わりません。'],
-                  ]} />
-                </p>
-                <p>
-                  <Lines lines={[
-                    ['伝統的な茶の湯の精神を', '大切にしながら、'],
-                    ['現代の日常に馴染む、'],
-                    ['新しいお茶の愉しみ方を', '提案します。'],
-                  ]} />
-                </p>
+                <p><Lines lines={[['明治二十五年'], ['京都の地で', '創業した翠葉'], ['守り続けてきたのは'], ['茶葉に宿る', '自然の恵みと'], ['それを受け止める', '人の心です']]} /></p>
+                <p><Lines lines={[['時代が移ろい'], ['暮らしのかたちが', '変わっても'], ['一杯の茶がもたらす'], ['静寂の価値は', '変わりません']]} /></p>
+                <p><Lines lines={[['茶の湯の精神を', '大切に'], ['現代の日常になじむ'], ['新しいお茶の', '愉しみ方を'], ['ご提案します']]} /></p>
               </div>
             </div>
           </div>
@@ -215,25 +195,25 @@ const App = () => {
       {/* Menu Highlight Section */}
       <section id="menu" className="py-32 bg-zinc-900 text-white">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeading subtitle="Seasonal Collection" title={<Phrases parts={['旬を味わう、', '翠葉のお品書き']} />} light />
+          <SectionHeading subtitle="Seasonal Collection" title={<Lines lines={[['旬を味わう'], ['翠葉のお品書き']]} />} light />
           
           <div className="grid md:grid-cols-3 gap-12">
             {[
               { 
                 name: '極み抹茶「千代の昔」', 
-                desc: [['石臼で丁寧に', '挽きあげた、'], ['芳醇な香りと甘みの', '最高級抹茶。']],
+                desc: [['石臼で丁寧に', '挽きあげた'], ['芳醇な香りの', '最高級抹茶']],
                 price: '¥1,800',
                 img: matchaImg
               },
               { 
                 name: '季節の主菓子セット', 
-                desc: [['季節に合わせた', '手作りの生菓子と、'], ['お好みの日本茶を。']],
+                desc: [['季節に合わせた', '手作り生菓子'], ['お好みの日本茶と', 'ともに']],
                 price: '¥2,400',
                 img: sweetsSetImg
               },
               { 
                 name: '抹茶アフォガート', 
-                desc: [['濃厚な', 'バニラアイスに、'], ['その場で点てた', '濃い抹茶をかけて。']],
+                desc: [['濃厚な', 'バニラアイスに'], ['点てたての', '濃い抹茶をかけて']],
                 price: '¥1,500',
                 img: affogatoImg
               }
@@ -259,16 +239,13 @@ const App = () => {
 
       {/* Location / Reservation CTA */}
       <section id="space" className="py-32 px-6">
-        <div className="max-w-4xl mx-auto text-center border border-zinc-200 px-8 py-12 md:p-24 relative bg-white shadow-sm overflow-hidden">
+        <div className="max-w-4xl mx-auto text-center border border-zinc-200 px-4 py-12 md:p-24 relative bg-white shadow-sm overflow-hidden">
           <div className="absolute top-0 left-0 w-2 h-full bg-emerald-900" />
-          <SectionHeading subtitle="Experience" title={<Phrases parts={['至福の', 'ひとときを、', 'ご予約で']} />} />
-          <p className="text-zinc-700 mb-12 leading-loose">
-            <Lines lines={[
-              ['都会の喧騒を離れ、', '静謐な空間で、'],
-              ['点てたてのお茶を', 'お愉しみいただけます。'],
-              ['茶席のご予約は、', '二ヶ月前より', '承っております。'],
-            ]} />
-          </p>
+          <SectionHeading subtitle="Experience" title={<Lines lines={[['至福の', 'ひととき']]} />} />
+          <div className="space-y-6 text-zinc-700 mb-12 leading-loose">
+            <p><Lines lines={[['都会の喧騒を離れた'], ['静謐な空間で'], ['点てたての', 'お茶をどうぞ']]} /></p>
+            <p><Lines lines={[['茶席のご予約は'], ['二ヶ月前より', '承ります']]} /></p>
+          </div>
           
           <div className="grid md:grid-cols-2 gap-10 mb-12 max-w-xl mx-auto">
             <div className="flex flex-col items-center gap-3">
@@ -289,7 +266,7 @@ const App = () => {
           </div>
 
           <button onClick={openDemo} className="bg-emerald-900 text-white px-4 md:px-16 py-5 tracking-wider font-medium hover:bg-emerald-800 transition-all transform hover:-translate-y-1 shadow-lg shadow-emerald-900/20">
-            <Phrases parts={['茶席の空き状況を', '確認する']} />
+            空き状況を確認する
           </button>
         </div>
       </section>
@@ -299,8 +276,8 @@ const App = () => {
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="flex flex-col items-center gap-10 text-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-serif mb-6 leading-relaxed"><Phrases parts={['翠葉の味を、', 'ご自宅で。']} /></h2>
-              <p className="text-emerald-50 leading-loose"><Lines lines={[['厳選した茶葉、', '茶菓子を、'], ['オンラインストアで', 'お求めいただけます。']]} /></p>
+              <h2 className="text-3xl md:text-4xl font-serif mb-6 leading-relaxed"><Lines lines={[['翠葉の味を'], ['ご自宅で']]} /></h2>
+              <p className="text-emerald-50 leading-loose"><Lines lines={[['厳選した茶葉と', '茶菓子を'], ['オンラインストアで'], ['お求めいただけます']]} /></p>
             </div>
             <button onClick={openDemo} className="flex items-center gap-3 bg-white text-emerald-900 px-10 py-4 font-bold tracking-widest hover:bg-zinc-100 transition-colors">
               <ShoppingBag size={20} />
@@ -322,13 +299,10 @@ const App = () => {
         <div className="max-w-7xl mx-auto">
           <div className="mb-16 text-center">
             <div className="text-2xl font-serif tracking-widest mb-8">茶寮 翠葉</div>
-            <p className="text-zinc-700 leading-loose mb-12">
-              <Lines lines={[
-                ['一杯のお茶を通じて、', '日々の暮らしに余白を。'],
-                ['私たちは', '茶文化の継承と、'],
-                ['新しい価値の創造に', '努めています。'],
-              ]} />
-            </p>
+            <div className="space-y-6 text-zinc-700 leading-loose mb-12">
+              <p><Lines lines={[['一杯のお茶を通じて'], ['日々の暮らしに', '余白を']]} /></p>
+              <p><Lines lines={[['茶文化を受け継ぎ'], ['新しい価値を', 'つくります']]} /></p>
+            </div>
             <ul className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-zinc-700">
               {navLinks.map((link) => (
                 <li key={link.name}><a href={link.href} className="hover:text-emerald-900 transition-colors">{link.name}</a></li>
@@ -336,7 +310,7 @@ const App = () => {
             </ul>
           </div>
           <p className="mb-10 text-sm text-zinc-700 leading-loose text-center">
-            <Phrases parts={['このサイトは制作実績用のデモです。', '「茶寮 翠葉」は架空の店舗で、', '実際の予約や購入はできません。']} />
+            <Lines lines={[['このサイトは'], ['制作実績用の', 'デモです'], ['店舗・商品・価格は', '架空のため'], ['予約や購入は', 'できません']]} />
           </p>
           <div className="text-xs text-zinc-600 tracking-wider text-center border-t border-zinc-100 pt-10">
             © {new Date().getFullYear()} SARYO SUIHA. ALL RIGHTS RESERVED.
