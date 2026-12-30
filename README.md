@@ -19,6 +19,7 @@ npm run dev     # 表示されたURL（http://localhost:5173）をブラウザ�
 
 ## ファイル構成
 
-- `src/App.jsx` … ページの内容（文章・メニュー・写真のURL）
+- `src/App.jsx` … ページの内容（文章・メニュー）
+- `src/assets/` … 写真（[Unsplash](https://unsplash.com/ja) の無料写真）
 - `src/index.css` … フォントなど全体の見た目
 - `index.html` … ページのタイトルと説明文

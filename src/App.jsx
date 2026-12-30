@@ -1,7 +1,20 @@
-import React, { useState, useEffect } from 'react';
-import { Menu, X, ArrowRight, MapPin, Clock, ShoppingBag, Instagram, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Menu, X, ArrowRight, MapPin, Clock, ShoppingBag } from 'lucide-react';
+import heroImg from './assets/hero.jpg';
+import philosophyImg from './assets/philosophy.jpg';
+import detailImg from './assets/detail.jpg';
+import matchaImg from './assets/matcha.jpg';
+import sweetsSetImg from './assets/sweets-set.jpg';
+import affogatoImg from './assets/affogato.jpg';
 
 // --- Components ---
+
+const navLinks = [
+  { name: 'Philosophy', href: '#philosophy' },
+  { name: 'Tea & Menu', href: '#menu' },
+  { name: 'Space', href: '#space' },
+  { name: 'Shop', href: '#shop' },
+];
 
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -12,13 +25,6 @@ const Navbar = () => {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
-
-  const navLinks = [
-    { name: 'Philosophy', href: '#philosophy' },
-    { name: 'Tea & Menu', href: '#menu' },
-    { name: 'Space', href: '#space' },
-    { name: 'Shop', href: '#shop' },
-  ];
 
   return (
     <>
@@ -88,17 +94,46 @@ const SectionHeading = ({ subtitle, title, light = false }) => (
   </div>
 );
 
+// 予約・購入ボタンを押したときに出す、デモサイトの案内
+const DemoDialog = ({ dialogRef }) => {
+  const close = () => dialogRef.current.close();
+
+  return (
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="demo-title"
+      onClick={(e) => e.target === e.currentTarget && close()}
+      className="m-auto w-[calc(100%-3rem)] max-w-md bg-[#fdfcf8] text-zinc-800 shadow-2xl border-t-4 border-emerald-900 backdrop:bg-black/60"
+    >
+      <div className="px-6 py-12 text-center">
+        <h2 id="demo-title" className="text-2xl font-serif mb-6">デモサイトのご案内</h2>
+        <p className="text-sm text-zinc-600 leading-loose mb-10">
+          <Phrases parts={['このサイトは', '制作実績用のデモです。']} /><br />
+          <Phrases parts={['実際の予約・購入は', 'できません。']} />
+        </p>
+        <button onClick={close} className="bg-emerald-900 text-white px-12 py-4 text-sm tracking-widest hover:bg-emerald-800 transition-colors">
+          閉じる
+        </button>
+      </div>
+    </dialog>
+  );
+};
+
 const App = () => {
+  const demoRef = useRef(null);
+  const openDemo = () => demoRef.current.showModal();
+
   return (
     <div className="min-h-screen bg-[#fdfcf8] text-zinc-800 selection:bg-emerald-100 selection:text-emerald-900 font-sans">
       <Navbar />
+      <DemoDialog dialogRef={demoRef} />
 
       {/* Hero Section */}
       <section className="relative h-screen flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 bg-black/40 z-10" />
         <div 
           className="absolute inset-0 bg-cover bg-center transition-transform duration-[10s] scale-110 hover:scale-100"
-          style={{ backgroundImage: 'url("https://images.unsplash.com/photo-1544967082-d9d25d867d66?auto=format&fit=crop&q=80&w=2000")' }}
+          style={{ backgroundImage: `url(${heroImg})` }}
         />
         <div className="relative z-20 text-center text-white px-4">
           <p className="text-sm tracking-[0.5em] mb-6 animate-pulse">EST. 1892 / KYOTO</p>
@@ -128,15 +163,15 @@ const App = () => {
             <div className="relative">
               <div className="aspect-[4/5] overflow-hidden">
                 <img 
-                  src="https://images.unsplash.com/photo-1563450212267-02484439798a?auto=format&fit=crop&q=80&w=1000" 
-                  alt="Tea preparation" 
+                  src={philosophyImg} 
+                  alt="窓辺に置かれた急須とお茶" 
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />
               </div>
               <div className="absolute -bottom-10 -right-10 hidden md:block w-64 h-80 overflow-hidden shadow-2xl border-4 border-[#fdfcf8]">
                 <img 
-                  src="https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&q=80&w=600" 
-                  alt="Detail" 
+                  src={detailImg} 
+                  alt="抹茶と茶筅" 
                   className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
                 />
               </div>
@@ -147,10 +182,6 @@ const App = () => {
                 明治二十五年、京都の地で創業した翠葉。私たちが守り続けてきたのは、茶葉一葉に込められた自然の恵みと、それを受け止める人の心です。<br /><br />
                 時代が移ろい、生活の様式が変わっても、一杯の茶がもたらす「静寂」の価値は変わりません。伝統的な茶の湯の精神を大切にしながら、現代の日常に馴染む、新しいお茶の愉しみ方を提案します。
               </p>
-              <a href="#" className="inline-flex items-center gap-2 text-emerald-900 font-bold tracking-widest text-sm group">
-                READ OUR STORY 
-                <ChevronRight size={16} className="group-hover:translate-x-1 transition-transform" />
-              </a>
             </div>
           </div>
         </div>
@@ -167,19 +198,19 @@ const App = () => {
                 name: '極み抹茶「千代の昔」', 
                 desc: '石臼で丁寧に挽きあげた、芳醇な香りと甘みが特徴の最高級抹茶。',
                 price: '¥1,800',
-                img: 'https://images.unsplash.com/photo-1515696955266-4f67e13219e8?auto=format&fit=crop&q=80&w=800'
+                img: matchaImg
               },
               { 
                 name: '季節の主菓子セット', 
                 desc: '二十四節気に合わせた職人手作りの生菓子と、お好みの日本茶を。',
                 price: '¥2,400',
-                img: 'https://images.unsplash.com/photo-1582722427702-8373ee9f925b?auto=format&fit=crop&q=80&w=800'
+                img: sweetsSetImg
               },
               { 
                 name: '抹茶アフォガート', 
                 desc: '濃厚なバニラアイスに、その場で点てた濃茶をかけて。',
                 price: '¥1,500',
-                img: 'https://images.unsplash.com/photo-1506368249639-73a05d6f6488?auto=format&fit=crop&q=80&w=800'
+                img: affogatoImg
               }
             ].map((item, i) => (
               <div key={i} className="group cursor-pointer">
@@ -189,7 +220,7 @@ const App = () => {
                     alt={item.name} 
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100"
                   />
-                  <div className="absolute bottom-4 right-4 bg-white/10 backdrop-blur-md px-4 py-2 text-xs">
+                  <div className="absolute bottom-4 right-4 bg-black/60 backdrop-blur-md px-4 py-2 text-xs">
                     {item.price}
                   </div>
                 </div>
@@ -225,12 +256,11 @@ const App = () => {
               <div>
                 <h4 className="font-bold text-sm mb-1">所在地</h4>
                 <p className="text-sm text-zinc-500">京都府京都市東山区（架空の住所）</p>
-                <p className="text-sm text-zinc-500 underline cursor-pointer hover:text-emerald-800">Google Mapsで見る</p>
               </div>
             </div>
           </div>
 
-          <button className="bg-emerald-900 text-white px-4 md:px-16 py-5 text-sm md:text-base tracking-[0.2em] font-medium hover:bg-emerald-800 transition-all transform hover:-translate-y-1 shadow-lg shadow-emerald-900/20">
+          <button onClick={openDemo} className="bg-emerald-900 text-white px-4 md:px-16 py-5 text-sm md:text-base tracking-[0.2em] font-medium hover:bg-emerald-800 transition-all transform hover:-translate-y-1 shadow-lg shadow-emerald-900/20">
             <Phrases parts={['茶席の空き状況を', '確認する']} />
           </button>
         </div>
@@ -244,7 +274,7 @@ const App = () => {
               <h2 className="text-3xl md:text-4xl font-serif mb-4"><Phrases parts={['翠葉の味を、', 'ご自宅で。']} /></h2>
               <p className="text-emerald-100/80 mb-0">厳選した茶葉、茶菓子をオンラインストアでお求めいただけます。</p>
             </div>
-            <button className="flex items-center gap-3 bg-white text-emerald-900 px-10 py-4 font-bold tracking-widest hover:bg-zinc-100 transition-colors">
+            <button onClick={openDemo} className="flex items-center gap-3 bg-white text-emerald-900 px-10 py-4 font-bold tracking-widest hover:bg-zinc-100 transition-colors">
               <ShoppingBag size={20} />
               ONLINE STORE
             </button>
@@ -262,35 +292,20 @@ const App = () => {
       {/* Footer */}
       <footer className="bg-white py-20 px-6 border-t border-zinc-100">
         <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-12 mb-20">
-            <div className="col-span-2">
+          <div className="flex flex-col md:flex-row md:justify-between gap-12 mb-20">
+            <div>
               <div className="text-2xl font-serif tracking-widest mb-8">茶寮 翠葉</div>
               <p className="text-sm text-zinc-500 leading-relaxed max-w-sm mb-8">
                 一杯のお茶を通じて、日々の暮らしに余白を。<br />
                 私たちは茶文化の継承と、新しい価値の創造に努めています。
               </p>
-              <div className="flex gap-4">
-                <div className="w-10 h-10 border border-zinc-200 rounded-full flex items-center justify-center hover:bg-zinc-50 transition-colors cursor-pointer text-zinc-600">
-                  <Instagram size={18} />
-                </div>
-              </div>
             </div>
             <div>
               <h4 className="font-bold text-xs tracking-[0.2em] uppercase mb-6">Explore</h4>
               <ul className="space-y-4 text-sm text-zinc-500">
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Philosophy</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Sitemap</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Press</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Recruit</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-bold text-xs tracking-[0.2em] uppercase mb-6">Support</h4>
-              <ul className="space-y-4 text-sm text-zinc-500">
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Contact</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">FAQ</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Privacy Policy</a></li>
-                <li><a href="#" className="hover:text-emerald-900 transition-colors">Official Blog</a></li>
+                {navLinks.map((link) => (
+                  <li key={link.name}><a href={link.href} className="hover:text-emerald-900 transition-colors">{link.name}</a></li>
+                ))}
               </ul>
             </div>
           </div>
