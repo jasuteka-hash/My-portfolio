@@ -72,6 +72,11 @@ const Navbar = () => {
   );
 };
 
+// 文節ごとに区切り、スマホで単語の途中から改行されないようにする
+const Phrases = ({ parts }) => parts.map((part) => (
+  <span key={part} className="inline-block">{part}</span>
+));
+
 const SectionHeading = ({ subtitle, title, light = false }) => (
   <div className="mb-16 text-center">
     <p className={`text-xs tracking-[0.3em] uppercase mb-4 ${light ? 'text-emerald-200' : 'text-emerald-800 font-bold'}`}>
@@ -108,6 +113,9 @@ const App = () => {
             </a>
           </div>
         </div>
+        <p className="absolute bottom-3 inset-x-4 z-20 text-center text-xs text-white/90">
+          <Phrases parts={['制作実績用のデモサイトです。', '店舗・商品・価格は架空のものです。']} />
+        </p>
         <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 hidden md:block">
           <div className="w-px h-24 bg-gradient-to-b from-white to-transparent" />
         </div>
@@ -134,7 +142,7 @@ const App = () => {
               </div>
             </div>
             <div className="space-y-8">
-              <SectionHeading subtitle="Philosophy" title="伝統と革新の調和" />
+              <SectionHeading subtitle="Philosophy" title={<Phrases parts={['伝統と革新の', '調和']} />} />
               <p className="leading-loose text-zinc-600">
                 明治二十五年、京都の地で創業した翠葉。私たちが守り続けてきたのは、茶葉一葉に込められた自然の恵みと、それを受け止める人の心です。<br /><br />
                 時代が移ろい、生活の様式が変わっても、一杯の茶がもたらす「静寂」の価値は変わりません。伝統的な茶の湯の精神を大切にしながら、現代の日常に馴染む、新しいお茶の愉しみ方を提案します。
@@ -151,7 +159,7 @@ const App = () => {
       {/* Menu Highlight Section */}
       <section id="menu" className="py-32 bg-zinc-900 text-white">
         <div className="max-w-7xl mx-auto px-6">
-          <SectionHeading subtitle="Seasonal Collection" title="旬を味わう、翠葉のお品書き" light />
+          <SectionHeading subtitle="Seasonal Collection" title={<Phrases parts={['旬を味わう、', '翠葉のお品書き']} />} light />
           
           <div className="grid md:grid-cols-3 gap-12">
             {[
@@ -195,9 +203,9 @@ const App = () => {
 
       {/* Location / Reservation CTA */}
       <section id="space" className="py-32 px-6">
-        <div className="max-w-4xl mx-auto text-center border border-zinc-200 p-12 md:p-24 relative bg-white shadow-sm overflow-hidden">
+        <div className="max-w-4xl mx-auto text-center border border-zinc-200 px-8 py-12 md:p-24 relative bg-white shadow-sm overflow-hidden">
           <div className="absolute top-0 left-0 w-2 h-full bg-emerald-900" />
-          <SectionHeading subtitle="Experience" title="至福のひとときを、ご予約で" />
+          <SectionHeading subtitle="Experience" title={<Phrases parts={['至福の', 'ひとときを、', 'ご予約で']} />} />
           <p className="text-zinc-600 mb-12 max-w-2xl mx-auto leading-loose">
             都会の喧騒を離れ、静謐な空間で、点てたてのお茶をお愉しみいただけます。<br />
             茶席のご予約は二ヶ月前より承っております。
@@ -216,14 +224,14 @@ const App = () => {
               <MapPin className="text-emerald-900 shrink-0" size={20} />
               <div>
                 <h4 className="font-bold text-sm mb-1">所在地</h4>
-                <p className="text-sm text-zinc-500">京都府京都市東山区祇園町...</p>
+                <p className="text-sm text-zinc-500">京都府京都市東山区（架空の住所）</p>
                 <p className="text-sm text-zinc-500 underline cursor-pointer hover:text-emerald-800">Google Mapsで見る</p>
               </div>
             </div>
           </div>
 
-          <button className="bg-emerald-900 text-white px-16 py-5 tracking-[0.2em] font-medium hover:bg-emerald-800 transition-all transform hover:-translate-y-1 shadow-lg shadow-emerald-900/20">
-            茶席の空き状況を確認する
+          <button className="bg-emerald-900 text-white px-4 md:px-16 py-5 text-sm md:text-base tracking-[0.2em] font-medium hover:bg-emerald-800 transition-all transform hover:-translate-y-1 shadow-lg shadow-emerald-900/20">
+            <Phrases parts={['茶席の空き状況を', '確認する']} />
           </button>
         </div>
       </section>
@@ -233,7 +241,7 @@ const App = () => {
         <div className="max-w-7xl mx-auto px-6 relative z-10">
           <div className="flex flex-col md:flex-row items-center justify-between gap-10">
             <div>
-              <h2 className="text-3xl md:text-4xl font-serif mb-4">翠葉の味を、ご自宅で。</h2>
+              <h2 className="text-3xl md:text-4xl font-serif mb-4"><Phrases parts={['翠葉の味を、', 'ご自宅で。']} /></h2>
               <p className="text-emerald-100/80 mb-0">厳選した茶葉、茶菓子をオンラインストアでお求めいただけます。</p>
             </div>
             <button className="flex items-center gap-3 bg-white text-emerald-900 px-10 py-4 font-bold tracking-widest hover:bg-zinc-100 transition-colors">
@@ -286,8 +294,11 @@ const App = () => {
               </ul>
             </div>
           </div>
+          <p className="mb-10 text-xs text-zinc-600 leading-relaxed text-center">
+            <Phrases parts={['このサイトは制作実績用のデモです。', '「茶寮 翠葉」は架空の店舗で、', '実際の予約や購入はできません。']} />
+          </p>
           <div className="text-[10px] text-zinc-400 tracking-widest text-center border-t border-zinc-100 pt-10">
-            © 2024 SARYO SUIHA. ALL RIGHTS RESERVED.
+            © {new Date().getFullYear()} SARYO SUIHA. ALL RIGHTS RESERVED.
           </div>
         </div>
       </footer>
